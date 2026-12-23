@@ -1,0 +1,13 @@
+services:
+  backend:
+    environment:
+      AI_CONFIG_FILE: /run/secrets/ai_config
+      SIGNAL_CONFIG_FILE: /run/secrets/signal_config
+    secrets:
+      - ai_config
+      - signal_config
+secrets:
+  ai_config:
+    file: ./deploy/secrets/ai.json
+  signal_config:
+    file: ./deploy/secrets/signal.json

@@ -1,0 +1,15 @@
+# Build & IDE
+/target/
+/.idea/
+*.iml
+*.log
+.DS_Store
+
+# Environment & secrets
+.env*
+!.env.example
+/deploy/secrets/
+/deploy/leave-notifications.local.json
+
+# Local runtime & test workspace
+/work/

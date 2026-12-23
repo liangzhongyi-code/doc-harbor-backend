@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-11-30T00:00:00.000Z",
+  "project": {
+    "id": "old-p",
+    "name": "舊備份專案",
+    "description": "v1 JSON"
+  },
+  "requirements": [
+    {
+      "id": "old-r",
+      "projectId": "old-p",
+      "title": "既有需求"
+    }
+  ],
+  "documents": [
+    {
+      "id": "old-d",
+      "requirementId": "old-r",
+      "title": "舊HTML",
+      "type": "prototype",
+      "scope": "backend",
+      "latestVersionId": "old-v"
+    }
+  ],
+  "versions": [
+    {
+      "id": "old-v",
+      "documentId": "old-d",
+      "status": "published",
+      "number": 1,
+      "originalFilename": "原件.html",
+      "summary": "既有原件",
+      "hash": "95bcc705e8695a8a510baa994732019ee99ce113af5bf46c7cf9a75c3e9d13cb",
+      "originalSize": 62,
+      "createdAt": "2026-11-30T00:00:00.000Z",
+      "publishedAt": "2026-11-30T00:00:00.000Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "old-c",
+      "versionId": "old-v",
+      "body": "console:\u001b[31m error\u001c separator; literal \\u001B",
+      "authorId": "old-author",
+      "authorName": "來源作者",
+      "quote": "",
+      "resolved": false,
+      "decision": false,
+      "replyTo": null
+    }
+  ],
+  "links": [
+    {
+      "id": "old-l",
+      "projectId": "old-p",
+      "requirementId": null,
+      "name": "參考",
+      "url": "https://example.invalid/spec",
+      "sort": 0
+    }
+  ],
+  "originals": [
+    {
+      "versionId": "old-v",
+      "hash": "95bcc705e8695a8a510baa994732019ee99ce113af5bf46c7cf9a75c3e9d13cb",
+      "base64": "PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PGgxPuS/neeVmeWOn+S7tjwvaDE+PC9ib2R5PjwvaHRtbD4="
+    }
+  ],
+  "manifestHash": "db5a556c79b8936284a10f2b8df7b65ef8d09c32a7d82e04a52f6763f6b048b2"
+}

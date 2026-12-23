@@ -1,0 +1,8 @@
+services:
+  backend:
+    networks:
+      leave_bot: {}
+networks:
+  leave_bot:
+    external: true
+    name: signal-harbor-leave

@@ -1,0 +1,11 @@
+{
+  "instances": {
+    "da8d5f33-1b63-4f72-a397-fbf7693ac138": {
+      "name": "SignalHarbor 內網監控",
+      "token": "",
+      "projectMap": {},
+      "outboundEndpoint": "",
+      "outboundToken": ""
+    }
+  }
+}

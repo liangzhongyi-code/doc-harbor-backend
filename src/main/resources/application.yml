@@ -1,0 +1,39 @@
+server:
+  port: ${PORT:8088}
+  forward-headers-strategy: none
+  shutdown: graceful
+spring:
+  task:
+    scheduling:
+      pool:
+        size: 4
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/docharbor}
+    username: ${DATABASE_USER:docharbor}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      connection-init-sql: SET statement_timeout = '15s'
+      data-source-properties:
+        stringtype: unspecified
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: ${MAX_MULTIPART_FILE_SIZE:64MB}
+      max-request-size: ${MAX_MULTIPART_REQUEST_SIZE:65MB}
+  jackson:
+    default-property-inclusion: always
+harbor:
+  public-origin: ${PUBLIC_ORIGIN:http://localhost:5180}
+  allowed-hosts: ${ALLOWED_HOSTS:localhost:5180,127.0.0.1:5180,localhost:8088,127.0.0.1:8088}
+  allowed-api-origins: ${APIFLOW_ALLOWED_ORIGINS:}
+  objects-path: ${OBJECTS_PATH:./work/objects}
+  max-document-bytes: ${MAX_DOCUMENT_BYTES:67108864}
+  max-attachment-bytes: ${MAX_ATTACHMENT_BYTES:33554432}
+  reserved-free-bytes: ${RESERVED_FREE_BYTES:134217728}
+  max-image-pixels: ${MAX_IMAGE_PIXELS:40000000}
+  max-concurrent-uploads: ${MAX_CONCURRENT_UPLOADS:4}
+
+# 請假通知目的地由 LEAVE_NOTIFICATION_CONFIG_FILE 部署 JSON 提供；未配置不發送。

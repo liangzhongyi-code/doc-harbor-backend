@@ -1,0 +1,11 @@
+.git
+.idea
+target
+work
+deploy/secrets
+deploy/leave-notifications.local.json
+.env
+.env.*
+openspec
+contracts
+scripts

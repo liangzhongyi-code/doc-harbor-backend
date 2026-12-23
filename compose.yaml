@@ -1,0 +1,74 @@
+name: doc-harbor-backend
+services:
+  postgres:
+    image: postgres:17.7
+    environment:
+      POSTGRES_DB: docharbor
+      POSTGRES_USER: docharbor
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docharbor -d docharbor"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  backend:
+    mem_limit: ${BACKEND_MEMORY_LIMIT:-2g}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/docharbor
+      DATABASE_USER: docharbor
+      SPRING_CONFIG_IMPORT: configtree:/run/secrets/
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:5180}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost:5180,127.0.0.1:5180,localhost:8088,127.0.0.1:8088}
+      APIFLOW_ALLOWED_ORIGINS: ${APIFLOW_ALLOWED_ORIGINS:-}
+      OBJECTS_PATH: /data/objects
+      CREDENTIAL_KEY_FILE: /run/secrets/credential_key
+      LEAVE_NOTIFICATION_CONFIG_FILE: /etc/docharbor/leave-notifications.json
+      MAX_DOCUMENT_BYTES: ${MAX_DOCUMENT_BYTES:-67108864}
+      MAX_ATTACHMENT_BYTES: ${MAX_ATTACHMENT_BYTES:-33554432}
+      MAX_MULTIPART_FILE_SIZE: ${MAX_MULTIPART_FILE_SIZE:-64MB}
+      MAX_MULTIPART_REQUEST_SIZE: ${MAX_MULTIPART_REQUEST_SIZE:-65MB}
+      RESERVED_FREE_BYTES: ${RESERVED_FREE_BYTES:-134217728}
+      MAX_IMAGE_PIXELS: ${MAX_IMAGE_PIXELS:-40000000}
+      MAX_CONCURRENT_UPLOADS: ${MAX_CONCURRENT_UPLOADS:-4}
+      MAX_CONCURRENT_BACKUPS: ${MAX_CONCURRENT_BACKUPS:-1}
+      TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-}
+      MAX_BACKUP_BYTES: ${MAX_BACKUP_BYTES:-67108864}
+      MAX_BACKUP_ORIGINAL_BYTES: ${MAX_BACKUP_ORIGINAL_BYTES:-41943040}
+      MAX_BACKUP_ENTRIES: ${MAX_BACKUP_ENTRIES:-10000}
+    secrets:
+      - source: db_password
+        target: spring.datasource.password
+      - credential_key
+    volumes:
+      - objects:/data/objects
+      - ${LEAVE_NOTIFICATION_CONFIG_PATH:-./deploy/leave-notifications.example.json}:/etc/docharbor/leave-notifications.json:ro
+    ports:
+      - "${BACKEND_BIND_ADDRESS:-127.0.0.1}:${BACKEND_PORT:-8088}:8088"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8088/api/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+secrets:
+  db_password:
+    file: ./deploy/secrets/db-password.txt
+  credential_key:
+    file: ./deploy/secrets/credential-key.json
+volumes:
+  postgres_data:
+    name: ${POSTGRES_VOLUME_NAME:-doc-harbor_uuid_postgres_data}
+  objects:
+    name: ${OBJECTS_VOLUME_NAME:-doc-harbor_uuid_objects}

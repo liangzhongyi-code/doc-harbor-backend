@@ -1,0 +1,25 @@
+# 由 Test-ManualRecovery.ps1 搭配根目錄 compose.yaml 使用，專案名稱限定復原命名空間。
+services:
+  postgres:
+    restart: "no"
+    volumes: !override
+      - recovery_postgres:/var/lib/postgresql/data
+  backend:
+    image: doc-harbor-backend:latest
+    restart: "no"
+    environment:
+      PUBLIC_ORIGIN: http://localhost:${RECOVERY_PORT:-8089}
+      ALLOWED_HOSTS: localhost:${RECOVERY_PORT:-8089},127.0.0.1:${RECOVERY_PORT:-8089}
+      TRUSTED_PROXY_CIDRS: ""
+    ports: !override
+      - "127.0.0.1:${RECOVERY_PORT:-8089}:8088"
+    volumes: !override
+      - recovery_objects:/data/objects
+secrets:
+  credential_key:
+    file: ${RECOVERY_KEY_FILE:?Provide the isolated backup credential key file}
+volumes:
+  recovery_postgres:
+    name: ${RECOVERY_DB_VOLUME:-doc-harbor-recovery-postgres}
+  recovery_objects:
+    name: ${RECOVERY_OBJECTS_VOLUME:-doc-harbor-recovery-objects}
