@@ -141,7 +141,7 @@ public class TeamService {
     private void validateSchedule(String kind,String id,ObjectNode data){
         Instant start,end;try{start=Instant.parse(Json.text(data,"startAt",40));end=Instant.parse(Json.text(data,"endAt",40));}catch(Exception e){throw ApiException.invalid("請提供含時區的開始及結束時間。");}
         String person=Json.text(data,"personId",80),delegate=Json.nullable(data,"delegatePersonId");TeamRules.interval(person,delegate,start,end);data.put("startAt",start.toString()).put("endAt",end.toString());
-        if(kind.equals("delegation")){Json.text(data,"delegatePersonId",80);if(!Set.of("pending","accepted","rejected").contains(data.path("status").asText()))throw ApiException.invalid("代理狀態無效。");}
+        if(kind.equals("delegation")){Json.text(data,"delegatePersonId",80);if(data.path("scope").asText("").isBlank())data.put("scope","請假代理");if(!Set.of("pending","accepted","rejected").contains(data.path("status").asText()))throw ApiException.invalid("代理狀態無效。");}
         records.jdbc().queryForList("SELECT pg_advisory_xact_lock(hashtextextended('schedule-rules',0))");
         var others=records.jdbc().queryForList("SELECT id,data::text FROM harbor_records WHERE kind=? AND state='active' AND coalesce(data->>'projectId','')=? AND coalesce(data->>'scope','')=? AND (data->>'startAt')::timestamptz < ? AND (data->>'endAt')::timestamptz > ?",kind,data.path("projectId").asText(""),data.path("scope").asText(""),Timestamp.from(end),Timestamp.from(start));
         for(var row:others){if(Objects.equals(Objects.toString(row.get("id"),null),id))continue;try{JsonNode other=mapper.readTree((String)row.get("data"));if(!TeamRules.overlaps(start,end,Instant.parse(other.path("startAt").asText()),Instant.parse(other.path("endAt").asText())))continue;
