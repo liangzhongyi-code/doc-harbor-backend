@@ -168,7 +168,7 @@ schema('CurrentContacts', {'at':TIME,'items':array(ref('CurrentContact'))}, ['at
 schema('HistoryEntry', {'id': ID, 'actorPersonId': NID, 'actorVerified': {'const': False}, 'action': string(), 'createdAt': string(), 'snapshot': ref('Record')}, ['id', 'actorPersonId', 'actorVerified', 'action', 'createdAt', 'snapshot'])
 schema('History', {'items': array(ref('HistoryEntry'), maxItems=200)}, ['items'], description='最近 200 筆修訂，依時間遞減；此端點不接受分頁參數，也不回 total/page/pageSize。')
 
-credential = {'projectId': ID, 'name': string(200, minLength=1), 'environmentId': NID, 'purpose': nullable(string(2000)), 'ownerPersonId': NID, 'loginUrl': nullable(string(2000, pattern='^https?://')), 'active': BOOL}
+credential = {'projectId': ID, 'name': string(200, minLength=1), 'role': nullable(string(200)), 'environmentId': NID, 'purpose': nullable(string(2000)), 'ownerPersonId': NID, 'loginUrl': nullable(string(2000, pattern='^https?://')), 'active': BOOL}
 entity('Credential', credential, ['projectId', 'name', 'active'], description='僅公開中繼資料；account、password、notes 皆不回傳。', **{'not': {'anyOf': [{'required': [key]} for key in ['account', 'password', 'notes', 'ciphertext', 'nonce']]}})
 secret = {key: string(16000, writeOnly=True, description='可為空字串，不接受 null。省略則保留既有秘密值。') for key in ['account', 'password', 'notes']}
 schema('CredentialCreate', {**credential, **secret}, ['projectId', 'name'], description='須配置本機加密金鑰。秘密與公開中繼資料分開儲存；預設 active=true。')
@@ -347,7 +347,7 @@ for collection,name,fields,required in TEAM:
     op(route+'/{id}','patch','以 revision 修訂'+name,name,name+'Patch')
     op(route+'/{id}','delete','回收'+name,'Record','RevisionInput')
     op(route+'/{id}/history','get','讀取最近 200 筆修訂','History')
-op('/api/credentials','get','分頁列出帳密中繼資料與金鑰設定狀態','CredentialPage',params=pagination(50)+[query('projectId')],description='本列表無 search/person/status 篩選。')
+op('/api/credentials','get','分頁列出可使用帳號中繼資料與金鑰設定狀態','CredentialPage',params=pagination(50)+[query('projectId'),query('environmentId'),query('search')],description='支援依專案、所屬環境及關鍵字（名稱、身分權限、登入網址或環境名稱）篩選。')
 op('/api/credentials','post','建立加密專案帳密','Credential','CredentialCreate')
 op('/api/credentials/{id}','get','取得帳密中繼資料（不含秘密）','Credential')
 op('/api/credentials/{id}','patch','修改帳密中繼資料或秘密','Credential','CredentialPatch')

@@ -1,5 +1,6 @@
 package com.docharbor.credentials;
 
+import com.docharbor.core.ApiException;
 import com.docharbor.core.Json;
 import com.docharbor.core.LifecycleService;
 import com.docharbor.core.RequestContext;
@@ -22,9 +23,13 @@ public class CredentialController {
     public CredentialController(CredentialService credentials, RecordRepository records, LifecycleService lifecycle, TxService tx) {
         this.credentials = credentials; this.records = records; this.lifecycle = lifecycle; this.tx = tx;
     }
-    @GetMapping public JsonNode list(@RequestParam(required=false) String projectId, @RequestParam(defaultValue="1") int page, @RequestParam(defaultValue="50") int pageSize) {
+    @GetMapping public JsonNode list(@RequestParam(required=false) String projectId, @RequestParam(required=false) String environmentId, @RequestParam(required=false) String search, @RequestParam(defaultValue="1") int page, @RequestParam(defaultValue="50") int pageSize) {
         if(projectId!=null)records.require("project",projectId);
-        return records.list("credential",projectId,null,null,null,page,pageSize).put("configured", credentials.configured());
+        if(environmentId!=null&&!environmentId.isBlank()){
+            ObjectNode env=records.require("environment",environmentId);
+            if(projectId!=null&&!projectId.equals(env.path("ownerProjectId").asText()))throw ApiException.invalid("環境必須屬於同一專案。");
+        }
+        return records.listCredentials(projectId,environmentId,search,page,pageSize).put("configured", credentials.configured());
     }
     @GetMapping("/{id}") public ObjectNode get(@PathVariable String id){ObjectNode row=records.require("credential",id);records.require("project",row.path("ownerProjectId").asText());return row;}
     @PostMapping public JsonNode create(@RequestBody ObjectNode body, HttpServletRequest request) { return credentials.save(null, body, RequestContext.from(request,body)); }

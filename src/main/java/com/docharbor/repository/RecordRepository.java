@@ -58,6 +58,26 @@ public class RecordRepository {
         Long total=jdbc.queryForObject("SELECT count(*) FROM harbor_records"+where,Long.class,args.toArray());args.add(pageSize);args.add((page-1)*pageSize);
         var rows=jdbc.query("SELECT * FROM harbor_records"+where+" ORDER BY updated_at DESC,id LIMIT ? OFFSET ?",this::row,args.toArray());ObjectNode result=Json.object().put("total",total).put("page",page).put("pageSize",pageSize);result.set("items",mapper.valueToTree(rows));return result;
     }
+    public ObjectNode listCredentials(String projectId,String environmentId,String search,int page,int pageSize) {
+        optionalId(projectId);
+        if(environmentId!=null&&!environmentId.isBlank())requireId(environmentId);
+        page=Math.max(1,page);pageSize=Math.max(1,Math.min(100,pageSize));
+        StringBuilder where=new StringBuilder(" WHERE kind='credential' AND state IN ('active','archived')");
+        List<Object> args=new ArrayList<>();
+        if(projectId!=null){where.append(" AND project_id=?");args.add(projectId);}
+        if(environmentId!=null&&!environmentId.isBlank()){where.append(" AND data->>'environmentId'=?");args.add(environmentId);}
+        if(search!=null&&!search.isBlank()){
+            String q="%"+search.replace("~","~~").replace("%","~%").replace("_","~_")+"%";
+            where.append(" AND (coalesce(data->>'name','') ILIKE ? ESCAPE '~' OR coalesce(data->>'role','') ILIKE ? ESCAPE '~' OR coalesce(data->>'loginUrl','') ILIKE ? ESCAPE '~' OR EXISTS (SELECT 1 FROM harbor_records e WHERE e.kind='environment' AND e.state IN ('active','archived') AND e.id::text=harbor_records.data->>'environmentId' AND coalesce(e.data->>'name','') ILIKE ? ESCAPE '~'))");
+            args.add(q);args.add(q);args.add(q);args.add(q);
+        }
+        Long total=jdbc.queryForObject("SELECT count(*) FROM harbor_records"+where,Long.class,args.toArray());
+        args.add(pageSize);args.add((page-1)*pageSize);
+        var rows=jdbc.query("SELECT * FROM harbor_records"+where+" ORDER BY updated_at DESC,id LIMIT ? OFFSET ?",this::row,args.toArray());
+        ObjectNode result=Json.object().put("total",total).put("page",page).put("pageSize",pageSize);
+        result.set("items",mapper.valueToTree(rows));
+        return result;
+    }
     public ObjectNode listByType(String kind,String projectId,String parentId,String state,String search,String type,int page,int pageSize) {
         optionalId(projectId);optionalId(parentId);
         if(type==null||type.isBlank())return list(kind,projectId,parentId,state,search,page,pageSize);

@@ -67,8 +67,12 @@ public class CredentialService {
             ObjectNode metadata = current.deepCopy();
             metadata.put("name", body.has("name") ? Json.text(body, "name", 200) : Json.text(current, "name", 200));
             metadata.put("projectId", projectId);
-            for (String field : new String[]{"purpose", "environmentId", "ownerPersonId", "loginUrl"}) {
-                if (body.has(field)) { if (body.path(field).asText().length() > 2000) throw ApiException.invalid("欄位過長。"); metadata.set(field, body.get(field)); }
+            for (String field : new String[]{"role", "purpose", "environmentId", "ownerPersonId", "loginUrl"}) {
+                if (body.has(field)) {
+                    int limit = field.equals("role") ? 200 : 2000;
+                    if (body.path(field).asText().length() > limit) throw ApiException.invalid("欄位過長。");
+                    metadata.set(field, body.get(field));
+                }
             }
             String environment = Json.nullable(metadata, "environmentId");
             if (environment != null && !environment.isBlank() && !records.require("environment", environment).path("ownerProjectId").asText().equals(projectId)) throw ApiException.invalid("環境必須屬於同一專案。");

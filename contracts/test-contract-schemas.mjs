@@ -21,7 +21,7 @@ invalid('RichImage',{type:'image',attrs:{src:'https://external.test/a.png',attac
 invalid('RichImage',{type:'image',attrs:{src:'attachment:image-id',attachmentId:'image-id',width:null}});
 invalid('RichTextMark',{type:'textStyle',attrs:{color:'#5c8df6',fontFamily:null}});
 invalid('RichTextMark',{type:'link',attrs:{href:'javascript:alert(1)'}});
-valid('CredentialCreate',{projectId:'project-id',name:'測試帳號',account:'',password:'',notes:''});
+valid('CredentialCreate',{projectId:'project-id',name:'測試帳號',role:'系統管理員',account:'',password:'',notes:''});
 invalid('CredentialCreate',{projectId:'project-id',name:'測試帳號',password:null});
 valid('Credential',{...base,projectId:'project-id',name:'測試帳號',active:true});
 invalid('Credential',{...base,projectId:'project-id',name:'測試帳號',active:true,password:'不得出現在列表'});
