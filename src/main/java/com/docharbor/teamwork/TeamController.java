@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api")
 public class TeamController {
-    private static final String COLLECTIONS="/{collection:reports|environments|duties|delegations|issues}";
-    private static final Map<String,String> KINDS=Map.of("reports","report","environments","environment","duties","duty","delegations","delegation","issues","issue");
+    private static final String COLLECTIONS="/{collection:reports|environments|releases|duties|delegations|issues}";
+    private static final Map<String,String> KINDS=Map.of("reports","report","environments","environment","releases","release","duties","duty","delegations","delegation","issues","issue");
     private final TeamService team;
     private final RecordRepository records;
     private final LifecycleService lifecycle;
@@ -31,6 +31,7 @@ public class TeamController {
     @GetMapping(COLLECTIONS) public JsonNode list(@PathVariable String collection,@RequestParam(required=false) String projectId,@RequestParam(required=false) String search,@RequestParam(required=false) String personId,@RequestParam(required=false) String assigneeId,@RequestParam(required=false) String date,@RequestParam(required=false) String status,@RequestParam(defaultValue="1") int page,@RequestParam(defaultValue="50") int pageSize){
         if(projectId!=null)records.require("project",projectId);
         if(collection.equals("reports"))return team.reports(projectId,search,personId,date,assigneeId,status,page,pageSize);
+        if(collection.equals("releases"))return team.releases(projectId,search,date,status,page,pageSize);
         ObjectNode response=records.list(KINDS.get(collection),projectId,null,null,search,page,pageSize);
         // 篩選由查詢層處理，總筆數與頁碼維持一致。
         if(personId!=null||assigneeId!=null||date!=null||status!=null){

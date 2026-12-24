@@ -40,7 +40,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class ProjectBackupService {
     private static final Map<String,String> KINDS=Map.of("requirements","requirement","documents","document","versions","version","comments","comment","links","link","attachments","attachment");
     private static final List<String> TABLES=List.of("requirements","documents","versions","comments","links","attachments");
-    private static final List<String> EXCLUDED=List.of("credential","person","task","report","environment","duty","delegation","issue","ai-review","api-workspace","manual-library","manual-node","audit","trash");
+    private static final List<String> EXCLUDED=List.of("credential","person","task","report","environment","release","duty","delegation","issue","ai-review","api-workspace","manual-library","manual-node","audit","trash");
     private static final Map<String,List<String>> FIELDS=Map.of(
         "project",List.of("name","description"),"requirement",List.of("projectId","title","description"),
         "document",List.of("projectId","requirementId","title","type","scope","sourceScope","latestVersionId"),

@@ -142,14 +142,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -210,23 +210,23 @@
           "507": {
             "$ref": "#/components/responses/Error507"
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -341,20 +341,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
+          "413": {
+            "$ref": "#/components/responses/Error413"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -420,14 +420,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -519,14 +519,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -636,17 +636,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -718,20 +718,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -852,20 +852,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1000,20 +1000,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1127,20 +1127,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1261,20 +1261,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1346,20 +1346,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1480,20 +1480,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1642,20 +1642,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1728,20 +1728,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -1862,20 +1862,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -2010,20 +2010,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -2146,20 +2146,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -2284,23 +2284,23 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -2443,23 +2443,23 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -2585,20 +2585,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -2723,23 +2723,23 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -2882,23 +2882,23 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -2973,20 +2973,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3107,20 +3107,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3255,20 +3255,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3361,20 +3361,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3497,20 +3497,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3582,20 +3582,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3716,20 +3716,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3802,20 +3802,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -3873,23 +3873,23 @@
               }
             }
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -3957,20 +3957,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -4036,20 +4036,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -4172,20 +4172,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -4325,23 +4325,23 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -4484,23 +4484,23 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
-          },
           "403": {
             "$ref": "#/components/responses/Error403"
           },
-          "413": {
-            "$ref": "#/components/responses/Error413"
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -4599,20 +4599,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -4683,14 +4683,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -4800,17 +4800,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -4947,20 +4947,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5071,14 +5071,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5188,17 +5188,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5270,20 +5270,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5404,20 +5404,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5552,20 +5552,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5702,20 +5702,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5787,20 +5787,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5871,14 +5871,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -5956,20 +5956,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -6090,20 +6090,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -6240,20 +6240,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -6388,20 +6388,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -6493,20 +6493,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -6627,20 +6627,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -6732,20 +6732,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -6866,20 +6866,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7016,20 +7016,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7164,20 +7164,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7249,20 +7249,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7383,20 +7383,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7531,20 +7531,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7679,20 +7679,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7785,14 +7785,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -7916,20 +7916,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8067,20 +8067,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8202,14 +8202,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8335,14 +8335,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8453,17 +8453,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8535,20 +8535,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8669,20 +8669,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8817,20 +8817,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -8902,20 +8902,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9040,14 +9040,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9158,17 +9158,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9240,20 +9240,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9374,20 +9374,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9522,20 +9522,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9607,8 +9607,146 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "default": {
+            "description": "其他未處理的框架錯誤；不得當成成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FrameworkError"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-controller-verified": true
+      }
+    },
+    "/api/releases": {
+      "get": {
+        "operationId": "get_api_releases",
+        "summary": "分頁列出Release",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "description": "小於 1 會調整為 1。"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50
+            },
+            "description": "服務端限制 1–100；超出範圍會調整。"
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "比對版本號、更新主旨與更新內容，不使用 q。"
+          },
+          {
+            "name": "personId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "assigneeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": ""
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；實體直接回傳，不另包 data。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleasePage"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
@@ -9616,11 +9754,578 @@
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "default": {
+            "description": "其他未處理的框架錯誤；不得當成成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FrameworkError"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-controller-verified": true,
+        "description": "共用篩選直接比對對應欄位；問題承辦人使用 assigneeId。"
+      },
+      "post": {
+        "operationId": "post_api_releases",
+        "summary": "建立Release",
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "必須等於部署 PUBLIC_ORIGIN；瀏覽器自動附加。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "由 GET /api/me 取得，服務重啟後須重新讀取。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Client-Id",
+            "in": "header",
+            "required": true,
+            "description": "完整 UUID；接受大小寫並先正規化為小寫，作為穩定瀏覽器客戶端識別。",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "完整 UUID；接受大小寫並先正規化為小寫。同操作重試沿用，更換內容或自選操作者須使用新鍵。",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+            }
+          },
+          {
+            "name": "X-Actor-Person-Id",
+            "in": "header",
+            "required": false,
+            "description": "選填、有效名冊人員 UUID；接受大小寫並先正規化為小寫，空白視為未選人員。自選且未驗證，不是授權資訊。",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                  "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[\\t\\n\\v\\f\\r\\u001c-\\u0020\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000]*$"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；實體直接回傳，不另包 data。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Release"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "default": {
+            "description": "其他未處理的框架錯誤；不得當成成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FrameworkError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "x-controller-verified": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseCreate"
+              }
+            }
+          }
+        },
+        "x-idempotency": "正規化小寫的 clientId + key；action、body 與自選操作者雜湊相同才回原成功結果。"
+      }
+    },
+    "/api/releases/{id}": {
+      "get": {
+        "operationId": "get_api_releases_id",
+        "summary": "取得Release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；實體直接回傳，不另包 data。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Release"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "default": {
+            "description": "其他未處理的框架錯誤；不得當成成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FrameworkError"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-controller-verified": true
+      },
+      "patch": {
+        "operationId": "patch_api_releases_id",
+        "summary": "以 revision 修訂Release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "必須等於部署 PUBLIC_ORIGIN；瀏覽器自動附加。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "由 GET /api/me 取得，服務重啟後須重新讀取。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Client-Id",
+            "in": "header",
+            "required": true,
+            "description": "完整 UUID；接受大小寫並先正規化為小寫，作為穩定瀏覽器客戶端識別。",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "完整 UUID；接受大小寫並先正規化為小寫。同操作重試沿用，更換內容或自選操作者須使用新鍵。",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+            }
+          },
+          {
+            "name": "X-Actor-Person-Id",
+            "in": "header",
+            "required": false,
+            "description": "選填、有效名冊人員 UUID；接受大小寫並先正規化為小寫，空白視為未選人員。自選且未驗證，不是授權資訊。",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                  "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[\\t\\n\\v\\f\\r\\u001c-\\u0020\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000]*$"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；實體直接回傳，不另包 data。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Release"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "default": {
+            "description": "其他未處理的框架錯誤；不得當成成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FrameworkError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "x-controller-verified": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleasePatch"
+              }
+            }
+          }
+        },
+        "x-idempotency": "正規化小寫的 clientId + key；action、body 與自選操作者雜湊相同才回原成功結果。"
+      },
+      "delete": {
+        "operationId": "delete_api_releases_id",
+        "summary": "回收Release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "description": "必須等於部署 PUBLIC_ORIGIN；瀏覽器自動附加。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "description": "由 GET /api/me 取得，服務重啟後須重新讀取。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Client-Id",
+            "in": "header",
+            "required": true,
+            "description": "完整 UUID；接受大小寫並先正規化為小寫，作為穩定瀏覽器客戶端識別。",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "完整 UUID；接受大小寫並先正規化為小寫。同操作重試沿用，更換內容或自選操作者須使用新鍵。",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+              "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+            }
+          },
+          {
+            "name": "X-Actor-Person-Id",
+            "in": "header",
+            "required": false,
+            "description": "選填、有效名冊人員 UUID；接受大小寫並先正規化為小寫，空白視為未選人員。自選且未驗證，不是授權資訊。",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                  "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[\\t\\n\\v\\f\\r\\u001c-\\u0020\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000]*$"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；實體直接回傳，不另包 data。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "default": {
+            "description": "其他未處理的框架錯誤；不得當成成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FrameworkError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          }
+        },
+        "x-controller-verified": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionInput"
+              }
+            }
+          }
+        },
+        "x-idempotency": "正規化小寫的 clientId + key；action、body 與自選操作者雜湊相同才回原成功結果。"
+      }
+    },
+    "/api/releases/{id}/history": {
+      "get": {
+        "operationId": "get_api_releases_id_history",
+        "summary": "讀取最近 200 筆修訂",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；實體直接回傳，不另包 data。",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9745,14 +10450,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9863,17 +10568,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -9945,20 +10650,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10079,20 +10784,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10227,20 +10932,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10312,20 +11017,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10450,14 +11155,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10568,17 +11273,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10650,20 +11355,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10784,20 +11489,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -10932,20 +11637,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11017,20 +11722,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11155,14 +11860,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11273,17 +11978,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11355,20 +12060,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11489,20 +12194,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11637,20 +12342,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11722,20 +12427,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11832,14 +12537,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -11950,17 +12655,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -12032,20 +12737,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -12166,20 +12871,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -12314,20 +13019,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -12464,20 +13169,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -12615,20 +13320,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -12712,14 +13417,14 @@
           "403": {
             "$ref": "#/components/responses/Error403"
           },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
           "503": {
             "$ref": "#/components/responses/Error503"
-          },
-          "400": {
-            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -12845,17 +13550,17 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -12930,20 +13635,20 @@
               }
             }
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -13066,20 +13771,20 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
           "404": {
             "$ref": "#/components/responses/Error404"
           },
           "422": {
             "$ref": "#/components/responses/Error422"
           },
-          "503": {
-            "$ref": "#/components/responses/Error503"
+          "403": {
+            "$ref": "#/components/responses/Error403"
           },
           "400": {
             "$ref": "#/components/responses/Error400"
-          },
-          "403": {
-            "$ref": "#/components/responses/Error403"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -13145,17 +13850,17 @@
           "401": {
             "$ref": "#/components/responses/Error401"
           },
-          "422": {
-            "$ref": "#/components/responses/Error422"
-          },
           "503": {
             "$ref": "#/components/responses/Error503"
           },
-          "400": {
-            "$ref": "#/components/responses/Error400"
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "403": {
             "$ref": "#/components/responses/Error403"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
           },
           "default": {
             "description": "其他未處理的框架錯誤；不得當成成功。",
@@ -17968,6 +18673,351 @@
           ]
         }
       },
+      "Release": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+            "maxLength": 200
+          },
+          "kind": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived",
+              "trashed",
+              "purged"
+            ]
+          },
+          "ownerProjectId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "previousState": {
+            "type": "string"
+          },
+          "trashBatch": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+            "maxLength": 200
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "releasedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "changes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000
+          },
+          "operatorId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "released",
+              "rolled_back"
+            ]
+          },
+          "actorPersonId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actorVerified": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "revision",
+          "state",
+          "ownerProjectId",
+          "parentId",
+          "createdAt",
+          "updatedAt",
+          "version",
+          "releasedAt",
+          "changes"
+        ]
+      },
+      "ReleaseCreate": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+            "maxLength": 200
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "releasedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "changes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000
+          },
+          "operatorId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "released",
+              "rolled_back"
+            ]
+          },
+          "actorPersonId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+              },
+              {
+                "type": "string",
+                "pattern": "^[\\t\\n\\v\\f\\r\\u001c-\\u0020\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "選填自選人員；非空值為完整 UUID，大小寫先正規化。空字串／空白／null 視為未選人員；不證明本人。"
+          }
+        },
+        "required": [
+          "projectId",
+          "version",
+          "releasedAt",
+          "changes"
+        ],
+        "description": "未提供欄位採服務端預設。免登入；人員僅分類。人員須有效，專案及關聯資料須符合目前狀態。各專案獨立記錄正式站發版版本號、更新日期與更新內容；預設狀態為 released。",
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "taskId"
+              ]
+            },
+            {
+              "required": [
+                "taskIds"
+              ]
+            },
+            {
+              "required": [
+                "mergedEventIds"
+              ]
+            }
+          ]
+        }
+      },
+      "ReleasePatch": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "releasedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "changes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000
+          },
+          "operatorId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "平台內部紀錄以 UUID 字串回傳。來源備份識別碼可為任意字串，匯入後重映射為新 UUID。",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "released",
+              "rolled_back"
+            ]
+          },
+          "actorPersonId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+                "description": "完整 UUID；接受大小寫並在驗證後正規化為小寫。"
+              },
+              {
+                "type": "string",
+                "pattern": "^[\\t\\n\\v\\f\\r\\u001c-\\u0020\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u2028\\u2029\\u205f\\u3000]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "選填自選人員；非空值為完整 UUID，大小寫先正規化。空字串／空白／null 視為未選人員；不證明本人。"
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "description": "省略欄位保留原值。projectId 於建立後不可更換。",
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "taskId"
+              ]
+            },
+            {
+              "required": [
+                "taskIds"
+              ]
+            },
+            {
+              "required": [
+                "mergedEventIds"
+              ]
+            }
+          ]
+        }
+      },
       "Duty": {
         "type": "object",
         "properties": {
@@ -21004,6 +22054,36 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Environment"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ReleasePage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Release"
             }
           },
           "total": {

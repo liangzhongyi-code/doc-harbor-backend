@@ -134,11 +134,12 @@ schema('WorkspaceInput', {'url': string(2048, pattern='^https://'), 'label': str
 # 合作資料沿用相同實體與分頁封套；每個寫入 schema 仍保留個別欄位。
 report = {'personId': ID, 'date': string(format='date'), 'completed': TEXT, 'nextPlan': TEXT, 'blockers': TEXT, 'status': {'enum': ['draft', 'submitted']}, 'projectIds': IDS, 'attachmentIds': IDS}
 environment = {'projectId': ID, 'name': string(200, minLength=1), 'url': nullable(string(pattern='^https?://')), 'purpose': TEXT, 'ownerPersonId': NID, 'notes': TEXT, 'credentialIds': IDS}
+release = {'projectId': ID, 'version': string(80, minLength=1), 'releasedAt': string(format='date'), 'title': nullable(string(200)), 'changes': string(32000, minLength=1), 'operatorId': NID, 'status': {'enum': ['released', 'rolled_back']}}
 duty = {'projectId': NID, 'personId': ID, 'startAt': TIME, 'endAt': TIME, 'scope': TEXT, 'notes': TEXT}
 delegation = {**duty, 'delegatePersonId': ID, 'status': {'enum': ['pending', 'accepted', 'rejected']}}
 delegation.pop('notes')
 issue = {'projectId': NID, 'title': string(300, minLength=1), 'description': TEXT, 'occurredAt': nullable(TIME), 'steps': TEXT, 'expected': TEXT, 'actual': TEXT, 'priority': TEXT, 'status': {'enum': ['open', 'in_progress', 'verification', 'closed']}, 'assigneeId': NID, 'sourcePath': TEXT, 'attachmentIds': IDS}
-TEAM = [('reports', 'Report', report, ['personId', 'date']), ('environments', 'Environment', environment, ['projectId', 'name']), ('duties', 'Duty', duty, ['personId', 'startAt', 'endAt']), ('delegations', 'Delegation', delegation, ['personId', 'delegatePersonId', 'startAt', 'endAt']), ('issues', 'Issue', issue, ['title'])]
+TEAM = [('reports', 'Report', report, ['personId', 'date']), ('environments', 'Environment', environment, ['projectId', 'name']), ('releases', 'Release', release, ['projectId', 'version', 'releasedAt', 'changes']), ('duties', 'Duty', duty, ['personId', 'startAt', 'endAt']), ('delegations', 'Delegation', delegation, ['personId', 'delegatePersonId', 'startAt', 'endAt']), ('issues', 'Issue', issue, ['title'])]
 for collection, name, fields, required in TEAM:
     response = {**fields, **ACTOR}
     if name in ['Duty', 'Environment']: response['status'] = string()
@@ -155,6 +156,7 @@ S['ReportCreate']['description'] += 'Asia/Taipei 同一 personId/date 僅一筆�
 S['DutyCreate']['description'] += '開始包含、結束不包含；傳入具時區時間並保存 UTC。開始必須早於結束；同範圍重疊回 409。'
 S['DelegationCreate']['description'] += '預設 pending；不得自我代理、有效代理重疊或循環。接受僅記錄未驗證的自選操作。'
 S['IssueCreate']['description'] += '建立時狀態固定 open；更新至 closed 前必須先是 verification。sourcePath 去除 query 與 fragment。taskId 已移除，不接受新增或修訂。'
+S['ReleaseCreate']['description'] += '各專案獨立記錄正式站發版版本號、更新日期與更新內容；預設狀態為 released。'
 leave_fields = {'personId': CANONICAL_WORKSPACE_UUID, 'delegatePersonId': CANONICAL_WORKSPACE_UUID, 'allDay': BOOL, 'startAt': TIME, 'endAt': TIME}
 entity('Leave', {**leave_fields, 'status': {'enum':['submitted','cancelled']}, 'delegationId': CANONICAL_WORKSPACE_UUID, 'notifyStatus': {'enum':['none','waiting_config','pending','running','accepted','pending_attention']}, **ACTOR}, list(leave_fields)+['status','delegationId','notifyStatus'], description='獨立請假單，不收集原因、不代表主管核准或已驗證本人；時間為[startAt,endAt)，全天兩端須為台北午夜。取消／回收與代理及通知同步；notifyStatus只表示交給機器人狀態，不代表Matrix已貼群。')
 schema('LeaveCreate', leave_fields, list(leave_fields), additionalProperties=False, description='送出同交易產生假單、連動代理與通知。全天結束日包含：用最後一天翌日台北00:00作endAt；必須早於endAt且人員不同。')
@@ -185,7 +187,7 @@ schema('IncidentResult', {'id': ID, 'sourceRevision': REV, 'state': {'enum': ['a
 S['Issue']['properties'].update({'source': string(), 'sourceInstanceId': SIGNAL_UUID, 'incidentId': SIGNAL_UUID, 'sourceRevision': REV, 'target': string(), 'projectKey': string(), 'monitorState': {'enum': ['open', 'recovered']}, 'monitorSummary': string(), 'recoveredAt': TIME, 'mappingRequired': BOOL, 'syncStatus': string()})
 schema('Purged', {'id': ID, 'state': {'const': 'purged'}}, ['id', 'state'])
 
-for name in ['Project','Requirement','Document','Version','Person','Comment','Link','Record','Report','Environment','Duty','Delegation','Issue','Leave']:
+for name in ['Project','Requirement','Document','Version','Person','Comment','Link','Record','Report','Environment','Release','Duty','Delegation','Issue','Leave']:
     page(name+'Page', name)
 page('CredentialPage', 'Credential', {'configured': BOOL})
 schema('ReportDay', {'date': string(format='date'), 'reportCount': {'type': 'integer', 'minimum': 1}}, ['date', 'reportCount'], additionalProperties=False, description='一個有有效回報的日期及符合目前篩選的回報筆數；不是可直接編輯的日報實體。')
@@ -340,7 +342,7 @@ op('/api/trash/{id}/purge','post','明確確認永久清除','Purged','Confirmed
 op('/api/reports/days','get','依日期分頁列出日報','ReportDayPage',params=pagination(25)+[query('projectId'),query('search',description='只比對今日完成 completed 與明日預計 nextPlan；不比對已隱藏欄位或退役任務資料。'),query('personId'),query('date',string(format='date'))],description='先依 projectId/personId/date/search 篩選有效或封存日報，再按日期分組並分頁；日期新到舊，同一天不會被日報筆數的分頁切開。空白日期不列為一個日期群組。只讀，不改日報。')
 for collection,name,fields,required in TEAM:
     route='/api/'+collection
-    params=pagination(50)+[query('projectId'),query('search',description='只比對 completed/nextPlan，不使用 q，也不搜尋隱藏或退役欄位。' if collection=='reports' else '比對 title/name，不使用 q。'),query('personId'),query('assigneeId'),query('date',string(format='date')),query('status')]
+    params=pagination(50)+[query('projectId'),query('search',description='只比對 completed/nextPlan，不使用 q，也不搜尋隱藏或退役欄位。' if collection=='reports' else '比對版本號、更新主旨與更新內容，不使用 q。' if collection=='releases' else '比對 title/name，不使用 q。'),query('personId'),query('assigneeId'),query('date',string(format='date')),query('status')]
     op(route,'get','分頁列出'+name,name+'Page',params=params,description='日報詳細列表仍按回報筆數分頁，依 updatedAt 由新到舊及 ID 排序；以 date 開啟日期群組時仍可分頁讀取所有成員。搜尋只比對 completed/nextPlan。' if collection=='reports' else '共用篩選直接比對對應欄位；問題承辦人使用 assigneeId。')
     op(route,'post','建立'+name,name,name+'Create')
     op(route+'/{id}','get','取得'+name,name)

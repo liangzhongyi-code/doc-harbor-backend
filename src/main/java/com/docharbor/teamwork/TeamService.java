@@ -29,6 +29,7 @@ public class TeamService {
     private static final Map<String, Set<String>> FIELDS = Map.of(
         "report", Set.of("personId","date","completed","nextPlan","blockers","status","projectIds","attachmentIds"),
         "environment", Set.of("name","url","purpose","ownerPersonId","notes","credentialIds"),
+        "release", Set.of("version","releasedAt","title","changes","operatorId","status"),
         "duty", Set.of("personId","startAt","endAt","scope","notes"),
         "delegation", Set.of("personId","delegatePersonId","startAt","endAt","scope","status"),
         "issue", Set.of("title","description","occurredAt","steps","expected","actual","priority","status","assigneeId","sourcePath","attachmentIds")
@@ -90,26 +91,53 @@ public class TeamService {
         return result;
     }
 
+    /**
+     * 依專案、日期、狀態與關鍵字（版本號、主旨、更新內容）分頁列出正式站更新紀錄。
+     */
+    public ObjectNode releases(String projectId, String search, String date, String status, int page, int pageSize) {
+        StringBuilder where = new StringBuilder("kind='release' AND state IN ('active','archived')");
+        List<Object> args = new ArrayList<>();
+        if (projectId != null) { where.append(" AND project_id=?"); args.add(projectId); }
+        if (date != null && !date.isBlank()) { where.append(" AND data->>'releasedAt'=?"); args.add(date); }
+        if (status != null && !status.isBlank()) { where.append(" AND data->>'status'=?"); args.add(status); }
+        if (search != null && !search.isBlank()) {
+            String term = "%" + search.replace("~", "~~").replace("%", "~%").replace("_", "~_") + "%";
+            where.append(" AND (coalesce(data->>'version','') ILIKE ? ESCAPE '~' OR coalesce(data->>'title','') ILIKE ? ESCAPE '~' OR coalesce(data->>'changes','') ILIKE ? ESCAPE '~')");
+            args.add(term); args.add(term); args.add(term);
+        }
+        long total = records.jdbc().queryForObject("SELECT count(*) FROM harbor_records WHERE " + where, Long.class, args.toArray());
+        int current = Math.max(1, page), size = Math.max(1, Math.min(100, pageSize));
+        args.add(size); args.add((long) (current - 1) * size);
+        var ids = records.jdbc().queryForList(
+                "SELECT id FROM harbor_records WHERE " + where + " ORDER BY coalesce(data->>'releasedAt','') DESC, updated_at DESC, id LIMIT ? OFFSET ?",
+                String.class, args.toArray());
+        ObjectNode result = Json.object().put("total", total).put("page", current).put("pageSize", size);
+        var items = result.putArray("items");
+        for (String id : ids) items.add(TaskRetirement.publicData(records.require("release", id)));
+        return result;
+    }
+
     public JsonNode save(String kind,String id,ObjectNode input,RequestContext context) {
         if (!FIELDS.containsKey(kind)) throw ApiException.missing();
         TaskRetirement.rejectTaskFields(input);
-        for(String field:List.of("personId","delegatePersonId","assigneeId","ownerPersonId"))if(input.hasNonNull(field)&&!input.get(field).isTextual())throw ApiException.invalid("識別碼格式無效。");
+        for(String field:List.of("personId","delegatePersonId","assigneeId","ownerPersonId","operatorId"))if(input.hasNonNull(field)&&!input.get(field).isTextual())throw ApiException.invalid("識別碼格式無效。");
         for(String field:List.of("projectIds","credentialIds","attachmentIds"))if(input.has(field)){if(!input.get(field).isArray()||input.get(field).size()>500)throw ApiException.invalid("關聯清單格式無效或過長。");for(JsonNode value:input.get(field))if(!value.isTextual())throw ApiException.invalid("關聯識別碼格式無效。");}
         return tx.write(context,kind+".save:"+(id==null?"new":id),input,()->{
             ObjectNode previous=id==null?Json.object():records.require(kind,id);
             if(kind.equals("delegation")){LeaveService.rejectManaged(previous);if(input.has("leaveId")||input.has("source"))throw ApiException.invalid("代理來源由系統管理。");}
             if(kind.equals("duty")||kind.equals("delegation"))records.jdbc().queryForList("SELECT pg_advisory_xact_lock(hashtextextended('schedule-rules',0))");
             String projectId=id==null?Json.nullable(input,"projectId"):Json.nullable(previous,"ownerProjectId");
-            if (kind.equals("environment") && (projectId==null || projectId.isBlank())) throw ApiException.invalid("請選擇專案。");
+            if ((kind.equals("environment") || kind.equals("release")) && (projectId==null || projectId.isBlank())) throw ApiException.invalid("請選擇專案。");
             if(projectId!=null&&!projectId.isBlank()) records.lockProject(projectId); else projectId=null;
             lockPeople(kind,input,previous);
             if(id!=null){previous=records.lock(kind,id);if(!previous.path("state").asText().equals("active"))throw ApiException.missing();DomainRules.validateRevision(Json.revision(input),previous.path("revision").asLong());}
             ObjectNode data=previous.deepCopy();
             for(String field:FIELDS.get(kind)) if(input.has(field)){if(input.get(field).isTextual()&&input.get(field).asText().length()>32000)throw ApiException.invalid("欄位過長。");data.set(field,input.get(field));}
             data.put("projectId",projectId).put("actorVerified",false);
-            if(id==null)data.put("status",kind.equals("report")?input.path("status").asText("draft"):kind.equals("delegation")?input.path("status").asText("pending"):"open");
+            if(id==null)data.put("status",kind.equals("report")?input.path("status").asText("draft"):kind.equals("delegation")?input.path("status").asText("pending"):kind.equals("release")?input.path("status").asText("released"):"open");
             if(kind.equals("report")) validateReport(data,previous);
             if(kind.equals("environment")) validateEnvironment(data,projectId);
+            if(kind.equals("release")) validateRelease(data);
             if(kind.equals("duty")||kind.equals("delegation")) validateSchedule(kind,id,data);
             if(kind.equals("issue")) validateIssue(data,previous);
             String recordId=id==null?Json.id():id;
@@ -128,7 +156,7 @@ public class TeamService {
     }
 
     private void activePerson(String id){ObjectNode person=records.lock("person",id);if(!RecordRepository.isLive(person)||!person.path("active").asBoolean(true))throw ApiException.invalid("所選人員已停用。");}
-    private void lockPeople(String kind,ObjectNode input,ObjectNode previous){List<String> ids=new ArrayList<>();boolean accepting=kind.equals("delegation")&&input.path("status").asText(previous.path("status").asText()).equals("accepted");for(String field:List.of("personId","delegatePersonId","assigneeId","ownerPersonId")){String id=Json.nullable(input,field);if(accepting&&Set.of("personId","delegatePersonId").contains(field)&&!input.has(field))id=Json.nullable(previous,field);if(id!=null&&!id.isBlank()&&(accepting||!id.equals(Json.nullable(previous,field))))ids.add(id);}ids.stream().distinct().sorted().forEach(this::activePerson);}
+    private void lockPeople(String kind,ObjectNode input,ObjectNode previous){List<String> ids=new ArrayList<>();boolean accepting=kind.equals("delegation")&&input.path("status").asText(previous.path("status").asText()).equals("accepted");for(String field:List.of("personId","delegatePersonId","assigneeId","ownerPersonId","operatorId")){String id=Json.nullable(input,field);if(accepting&&Set.of("personId","delegatePersonId").contains(field)&&!input.has(field))id=Json.nullable(previous,field);if(id!=null&&!id.isBlank()&&(accepting||!id.equals(Json.nullable(previous,field))))ids.add(id);}ids.stream().distinct().sorted().forEach(this::activePerson);}
     private void sameProject(String kind,String id,String project){if(id==null||id.isBlank())return;ObjectNode ref=records.require(kind,id);if(!ref.path("state").asText().equals("active"))throw ApiException.invalid("關聯資料已封存。");if(!Objects.equals(Json.nullable(ref,"ownerProjectId"),project))throw ApiException.invalid("關聯資料必須屬於同一專案。");}
     private void validateReport(ObjectNode data,ObjectNode previous){
         Json.text(data,"personId",80);parseDate(Json.text(data,"date",10));
@@ -138,6 +166,16 @@ public class TeamService {
     }
     private LocalDate parseDate(String date){try{return LocalDate.parse(date);}catch(Exception e){throw ApiException.invalid("日期格式應為 YYYY-MM-DD。");}}
     private void validateEnvironment(ObjectNode data,String project){Json.text(data,"name",200);String url=Json.nullable(data,"url");if(url!=null&&!url.isBlank())CredentialService.validateUrl(url);for(JsonNode id:data.path("credentialIds")){sameProject("credential",id.asText(),project);if(!records.require("credential",id.asText()).path("active").asBoolean())throw ApiException.invalid("不可關聯停用帳密。");}}
+    private void validateRelease(ObjectNode data){
+        Json.text(data,"version",80);
+        parseDate(Json.text(data,"releasedAt",10));
+        Json.text(data,"changes",32000);
+        String title=Json.nullable(data,"title");
+        if(title!=null&&title.length()>200)throw ApiException.invalid("更新主旨過長。");
+        String status=data.path("status").asText("released");
+        if(!Set.of("released","rolled_back").contains(status))throw ApiException.invalid("發版狀態無效。");
+        data.put("status",status);
+    }
     private void validateSchedule(String kind,String id,ObjectNode data){
         Instant start,end;try{start=Instant.parse(Json.text(data,"startAt",40));end=Instant.parse(Json.text(data,"endAt",40));}catch(Exception e){throw ApiException.invalid("請提供含時區的開始及結束時間。");}
         String person=Json.text(data,"personId",80),delegate=Json.nullable(data,"delegatePersonId");TeamRules.interval(person,delegate,start,end);data.put("startAt",start.toString()).put("endAt",end.toString());
